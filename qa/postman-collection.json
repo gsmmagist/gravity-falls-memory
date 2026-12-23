@@ -1,0 +1,591 @@
+{
+  "info": {
+    "name": "Дневник Гравити Фолз – REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "login",
+      "value": ""
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "gameId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Проверка готовности",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('База доступна', () => pm.expect(data.status).to.equal('ok'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Регистрация",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"login\": \"{{login}}\", \"password\": \"Practice-only-42\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('login', 'pm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const data = pm.response.json();",
+              "pm.test('Формат сессии', () => { pm.expect(data.user.id).to.be.a('string'); pm.expect(data.user.login).to.be.a('string'); pm.expect(data.accessToken).to.be.a('string'); });",
+              "pm.collectionVariables.set('accessToken', data.accessToken);",
+              "pm.test('Cookie обновления', () => pm.expect(pm.response.headers.get('Set-Cookie')).to.include('HttpOnly'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Дубликат логина",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"login\": \"{{login}}\", \"password\": \"Practice-only-42\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+              "const data = pm.response.json();",
+              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Неверный пароль",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"login\": \"{{login}}\", \"password\": \"Wrong-practice-value\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "const data = pm.response.json();",
+              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Вход",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"login\": \"{{login}}\", \"password\": \"Practice-only-42\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('Формат сессии', () => { pm.expect(data.user.id).to.be.a('string'); pm.expect(data.user.login).to.be.a('string'); pm.expect(data.accessToken).to.be.a('string'); });",
+              "pm.collectionVariables.set('accessToken', data.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Чтение пустого прогресса",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/progress"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('Партия ещё не создана', () => { pm.expect(data.game).to.equal(null); pm.expect(data.stats.bestScore).to.equal(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Начало партии",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/games"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const data = pm.response.json();",
+              "pm.test('Игровое поле на 12 позиций', () => { pm.expect(data.game.cards).to.have.lengthOf(12); pm.expect(data.game.cards.every(card => card.symbol === null)).to.equal(true); });",
+              "pm.collectionVariables.set('gameId', data.game.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Первая карточка",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/games/{{gameId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"position\": 0, \"revision\": 0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('Ход изменяет версию, но не попытки', () => { pm.expect(data.game.revision).to.equal(1); pm.expect(data.game.attempts).to.equal(0); pm.expect(data.game.cards[0].symbol).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Загрузка сохранённого состояния",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/progress"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('Версия и первая карточка восстановлены', () => { pm.expect(data.game.revision).to.equal(1); pm.expect(data.game.cards[0].symbol).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Обязательное поле версии",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/games/{{gameId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"position\": 1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "const data = pm.response.json();",
+              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Недопустимый номер",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/games/{{gameId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"position\": 12, \"revision\": 1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+              "const data = pm.response.json();",
+              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Таблица лидеров",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/leaderboard"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('Массив лидеров с типизированными полями', () => { pm.expect(data.players).to.be.an('array'); data.players.forEach(p => { pm.expect(p.login).to.be.a('string'); pm.expect(p.score).to.be.a('number'); }); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Обновление access-токена",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/auth/refresh"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('Формат сессии', () => { pm.expect(data.user.id).to.be.a('string'); pm.expect(data.user.login).to.be.a('string'); pm.expect(data.accessToken).to.be.a('string'); });",
+              "pm.collectionVariables.set('accessToken', data.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Завершение сессии",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/auth/session"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Доступ после выхода",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/progress"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "const data = pm.response.json();",
+              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Нет активной сессии для обновления",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/auth/refresh"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "const data = pm.response.json();",
+              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Неверный HTTP-метод",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "{{baseUrl}}/api/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 405', () => pm.response.to.have.status(405));",
+              "const data = pm.response.json();",
+              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });",
+              "pm.test('Допустимые методы указаны в Allow', () => pm.expect(pm.response.headers.get('Allow')).to.include('GET'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Источник, отличный от адреса приложения",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "https://other.invalid"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"login\": \"{{login}}\", \"password\": \"Practice-only-42\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+              "const data = pm.response.json();",
+              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 Отсутствующий маршрут",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/unknown"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "const data = pm.response.json();",
+              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

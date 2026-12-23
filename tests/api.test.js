@@ -189,3 +189,16 @@ test('IT-14 – завершение сеанса с утратившим сил
   const response = await request(app).delete('/api/auth/session').set('Cookie', 'gf_refresh=' + expired).expect(204);
   assert.match(response.headers['set-cookie'][0], /^gf_refresh=;/);
 });
+
+test('IT-15 – испорченное URL-кодирование даёт ошибку запроса', async () => {
+  const account = await register();
+  await bearer(request(app).patch('/api/games/%E0%A4%A'), account.token)
+    .send({ position: 0, revision: 0 }).expect(400);
+});
+
+test('IT-16 – длины пароля 7, 8, 64 и 65', async () => {
+  for (const [size, expected] of [[7, 422], [8, 201], [64, 201], [65, 422]]) {
+    await request(app).post('/api/auth/register')
+      .send({ login: 'length_' + size, password: 'a'.repeat(size) }).expect(expected);
+  }
+});

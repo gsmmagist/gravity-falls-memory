@@ -1,0 +1,76 @@
+name: Проверки мемори
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:17-bookworm
+        env:
+          POSTGRES_USER: memory
+          POSTGRES_PASSWORD: memory-ci
+          POSTGRES_DB: memory_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U memory -d memory_test"
+          --health-interval 5s
+          --health-timeout 4s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://memory:memory-ci@127.0.0.1:5432/memory_test
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Установка зависимостей
+        run: npm ci
+      - name: Линтер
+        run: npm run lint
+      - name: Модульные и интеграционные тесты
+        run: npm test
+      - name: Проверка Compose и тестовая сборка
+        run: |
+          docker compose config --quiet
+          docker compose build
+      - name: Запуск контейнеров и проверка API
+        run: |
+          docker compose up -d --wait
+          npm run qa:postman
+      - name: Подготовка Chrome и Edge
+        run: |
+          command -v google-chrome || npx playwright install chrome
+          command -v microsoft-edge || npx playwright install msedge
+      - name: Проверка экранов и адаптивности
+        run: npm run qa:browser
+      - name: Lighthouse и время ответа API
+        if: success() || failure()
+        run: |
+          export CHROME_PATH="$(command -v google-chrome)"
+          npm run qa:lighthouse
+          npm run qa:performance
+      - name: Артефакты проверок
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-evidence
+          path: artifacts/
+          if-no-files-found: ignore
+      - name: Журнал контейнеров при ошибке
+        if: failure()
+        run: docker compose logs --tail 80
+      - name: Остановка контейнеров
+        if: always()
+        run: docker compose down -v
