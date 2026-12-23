@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+node_modules
+artifacts
+state
+docs
+tests
+qa
+*.log

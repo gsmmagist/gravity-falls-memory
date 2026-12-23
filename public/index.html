@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Дневник Гравити Фолз: браузерное мемори на шесть пар.">
+  <meta name="theme-color" content="#2b190e">
+  <title>Дневник Гравити Фолз</title>
+  <link rel="icon" href="/assets/favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Дневник Гравити Фолз, главная">
+        <span class="seal" aria-hidden="true"><span class="compass-mark"></span></span>
+        <span>Гравити Фолз</span>
+      </a>
+      <nav id="navigation" aria-label="Разделы игры" hidden>
+        <button id="game-tab" type="button" class="nav-button" aria-current="page">Дневник</button>
+        <button id="records-tab" type="button" class="nav-button">Рекорды</button>
+        <button id="logout" type="button" class="nav-button exit-button">Выйти</button>
+      </nav>
+    </header>
+
+    <main>
+      <p class="notice" id="notice" role="status" hidden></p>
+
+      <section id="auth-view" class="book auth-book" aria-label="Вход в игру">
+        <div class="page cover-page">
+          <div class="cover-copy">
+            <p class="kicker">Карточная игра на память</p>
+            <h1>Дневник<br>Гравити Фолз</h1>
+            <p class="lead">Открой шесть пар за пятнадцать попыток и запиши свой рекорд в дневник.</p>
+          </div>
+          <div class="sample-cards" aria-hidden="true">
+            <span class="sample-card picture pine"></span>
+            <span class="sample-card picture lens"></span>
+            <span class="sample-card picture star"></span>
+          </div>
+        </div>
+        <div class="page auth-page">
+          <div class="mode-switch" aria-label="Режим входа">
+            <button type="button" id="login-mode" aria-pressed="true">Вход</button>
+            <button type="button" id="register-mode" aria-pressed="false">Регистрация</button>
+          </div>
+          <h2 id="auth-title">Открыть дневник</h2>
+          <form id="auth-form">
+            <label for="login">Логин</label>
+            <input id="login" name="login" required minlength="3" maxlength="20" autocomplete="username" spellcheck="false">
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" required minlength="8" maxlength="64" autocomplete="current-password">
+            <p id="auth-hint" class="field-hint">Логин от 3 до 20 символов, пароль от 8 до 64.</p>
+            <button id="auth-submit" class="primary" type="submit">Войти</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="game-view" class="book game-book" aria-label="Игровая партия" hidden>
+        <div class="page game-notes">
+          <p id="player-name" class="kicker"></p>
+          <h1>Дневник находок</h1>
+          <p class="lead">Открывай по две карточки и запоминай, где спрятаны пары.</p>
+          <dl class="stats">
+            <div><dt>Пары</dt><dd id="pair-count">0 / 6</dd></div>
+            <div><dt>Осталось попыток</dt><dd id="try-count">15</dd></div>
+            <div><dt>Очки</dt><dd id="score">0</dd></div>
+          </dl>
+          <button id="start" class="primary" type="button">Начать партию</button>
+          <p class="field-hint game-hint">За пару – 100 очков. При победе – ещё 10 за каждую оставшуюся попытку.</p>
+        </div>
+        <div class="page board-page">
+          <div class="board-heading">
+            <h2>Карточки</h2>
+            <p id="round-status" aria-live="polite"></p>
+          </div>
+          <div id="board" class="board" role="group" aria-label="Игровое поле"></div>
+        </div>
+      </section>
+
+      <section id="records-view" class="book records-book" aria-label="Таблица лидеров" hidden>
+        <div class="page record-notes">
+          <h1>Рекорды</h1>
+          <p class="lead">В рейтинг идут результаты завершённых партий.</p>
+          <dl class="stats">
+            <div><dt>Личный рекорд</dt><dd id="best-score">0</dd></div>
+            <div><dt>Победы</dt><dd id="wins">0</dd></div>
+            <div><dt>Сыграно</dt><dd id="completed">0</dd></div>
+          </dl>
+          <button id="back-to-game" class="primary" type="button">Вернуться к игре</button>
+        </div>
+        <div class="page records-page">
+          <h2>Таблица лидеров</h2>
+          <p id="empty-ranking" class="field-hint">Здесь появятся результаты первых партий.</p>
+          <table id="ranking" hidden>
+            <thead><tr><th scope="col">Место</th><th scope="col">Игрок</th><th scope="col">Очки</th></tr></thead>
+            <tbody id="players"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
