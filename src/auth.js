@@ -122,8 +122,13 @@ export function authHandlers(pool, config) {
 
     async logout(req, res) {
       const raw = req.cookies[COOKIE_NAME];
-      if (raw) {
-        const claims = readToken(config, raw, 'refresh');
+      let claims;
+      try {
+        claims = readToken(config, raw, 'refresh');
+      } catch (error) {
+        if (!(error instanceof HttpError)) throw error;
+      }
+      if (claims) {
         await pool.query(
           'UPDATE sessions SET revoked_at = now() WHERE id = $1 AND user_id = $2 AND refresh_id = $3 AND revoked_at IS NULL',
           [claims.sid, claims.sub, claims.jti]
