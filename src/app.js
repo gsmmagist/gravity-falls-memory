@@ -72,6 +72,9 @@ export function createApp(pool, config) {
     if (error.type === 'entity.parse.failed') {
       return res.status(400).json({ error: { code: 'invalid_json', message: 'Некорректный JSON.' } });
     }
+    if (error instanceof URIError && error.status === 400) {
+      return res.status(400).json({ error: { code: 'invalid_url', message: 'Некорректный адрес запроса.' } });
+    }
     if (error.type === 'entity.too.large') {
       return res.status(413).json({ error: { code: 'body_limit', message: 'Запрос слишком большой.' } });
     }
