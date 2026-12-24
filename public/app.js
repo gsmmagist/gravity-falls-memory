@@ -52,9 +52,9 @@ async function request(path, { method = 'GET', body, retry = true } = {}) {
     return request(path, { method, body, retry: false });
   }
   if (response.status === 204) return null;
-  const data = await response.json();
-  if (!response.ok) {
-    const error = new Error(data.error.message);
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data) {
+    const error = new Error(data?.error?.message || 'Сервер временно недоступен. Повтори действие позже.');
     error.status = response.status;
     throw error;
   }
