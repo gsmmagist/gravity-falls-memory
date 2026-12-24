@@ -132,7 +132,9 @@ function renderGame(reveal = []) {
 }
 
 async function loadProgress() {
+  const owner = player;
   const result = await request('/progress');
+  if (owner !== player) return;
   game = result.game;
   byId('best-score').textContent = result.stats.bestScore;
   byId('wins').textContent = result.stats.wins;
@@ -216,9 +218,11 @@ byId('start').addEventListener('click', () => withMove(async () => {
 }));
 
 async function openRecords() {
+  const owner = player;
   message();
   try {
     const [result] = await Promise.all([request('/leaderboard'), loadProgress()]);
+    if (owner !== player) return;
     byId('players').replaceChildren(...result.players.map((row, index) => {
       const tr = document.createElement('tr');
       for (const text of [index + 1, row.login, row.score]) {
@@ -232,7 +236,7 @@ async function openRecords() {
     byId('ranking').hidden = !result.players.length;
     show('records');
   } catch (error) {
-    message(error.message);
+    if (owner === player) message(error.message);
   }
 }
 
