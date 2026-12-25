@@ -22,8 +22,20 @@ function message(text = '') {
 }
 
 function rememberSession(value) {
-  if (value) localStorage.setItem('gf_session', '1');
-  else localStorage.removeItem('gf_session');
+  try {
+    if (value) localStorage.setItem('gf_session', '1');
+    else localStorage.removeItem('gf_session');
+  } catch {
+    // The active tab can still use the access token in memory.
+  }
+}
+
+function hasSessionHint() {
+  try {
+    return localStorage.getItem('gf_session') === '1';
+  } catch {
+    return false;
+  }
 }
 
 function authLock(work) {
@@ -266,7 +278,7 @@ window.addEventListener('online', async () => {
 });
 
 async function restore() {
-  if (!localStorage.getItem('gf_session')) return;
+  if (!hasSessionHint()) return;
   try {
     signedIn(await refresh());
     await loadProgress();
