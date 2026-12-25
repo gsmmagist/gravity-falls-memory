@@ -35,9 +35,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test('База доступна', () => pm.expect(data.status).to.equal('ok'));"
+              "{",
+              "  pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "  const payload = pm.response.json();",
+              "  pm.test('База доступна', () => pm.expect(payload.status).to.equal('ok'));",
+              "}"
             ]
           }
         }
@@ -79,11 +81,13 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
-              "const data = pm.response.json();",
-              "pm.test('Формат сессии', () => { pm.expect(data.user.id).to.be.a('string'); pm.expect(data.user.login).to.be.a('string'); pm.expect(data.accessToken).to.be.a('string'); });",
-              "pm.collectionVariables.set('accessToken', data.accessToken);",
-              "pm.test('Cookie обновления', () => pm.expect(pm.response.headers.get('Set-Cookie')).to.include('HttpOnly'));"
+              "{",
+              "  pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Формат сессии', () => { pm.expect(payload.user.id).to.be.a('string'); pm.expect(payload.user.login).to.be.a('string'); pm.expect(payload.accessToken).to.be.a('string'); });",
+              "  pm.collectionVariables.set('accessToken', payload.accessToken);",
+              "  pm.test('Cookie обновления', () => pm.expect(pm.response.headers.get('Set-Cookie')).to.include('HttpOnly'));",
+              "}"
             ]
           }
         }
@@ -116,9 +120,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
-              "const data = pm.response.json();",
-              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+              "{",
+              "  pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Формат ошибки', () => { pm.expect(payload.error.code).to.be.a('string'); pm.expect(payload.error.message).to.be.a('string'); });",
+              "}"
             ]
           }
         }
@@ -151,9 +157,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
-              "const data = pm.response.json();",
-              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+              "{",
+              "  pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Формат ошибки', () => { pm.expect(payload.error.code).to.be.a('string'); pm.expect(payload.error.message).to.be.a('string'); });",
+              "}"
             ]
           }
         }
@@ -186,10 +194,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test('Формат сессии', () => { pm.expect(data.user.id).to.be.a('string'); pm.expect(data.user.login).to.be.a('string'); pm.expect(data.accessToken).to.be.a('string'); });",
-              "pm.collectionVariables.set('accessToken', data.accessToken);"
+              "{",
+              "  pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Формат сессии', () => { pm.expect(payload.user.id).to.be.a('string'); pm.expect(payload.user.login).to.be.a('string'); pm.expect(payload.accessToken).to.be.a('string'); });",
+              "  pm.collectionVariables.set('accessToken', payload.accessToken);",
+              "}"
             ]
           }
         }
@@ -213,9 +223,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test('Партия ещё не создана', () => { pm.expect(data.game).to.equal(null); pm.expect(data.stats.bestScore).to.equal(0); });"
+              "{",
+              "  pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Партия ещё не создана', () => { pm.expect(payload.game).to.equal(null); pm.expect(payload.stats.bestScore).to.equal(0); });",
+              "}"
             ]
           }
         }
@@ -239,10 +251,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
-              "const data = pm.response.json();",
-              "pm.test('Игровое поле на 12 позиций', () => { pm.expect(data.game.cards).to.have.lengthOf(12); pm.expect(data.game.cards.every(card => card.symbol === null)).to.equal(true); });",
-              "pm.collectionVariables.set('gameId', data.game.id);"
+              "{",
+              "  pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Игровое поле на 12 позиций', () => { pm.expect(payload.game.cards).to.have.lengthOf(12); pm.expect(payload.game.cards.every(card => card.symbol === null)).to.equal(true); });",
+              "  pm.collectionVariables.set('gameId', payload.game.id);",
+              "}"
             ]
           }
         }
@@ -279,9 +293,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test('Ход изменяет версию, но не попытки', () => { pm.expect(data.game.revision).to.equal(1); pm.expect(data.game.attempts).to.equal(0); pm.expect(data.game.cards[0].symbol).to.be.a('string'); });"
+              "{",
+              "  pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Ход изменяет версию, но не попытки', () => { pm.expect(payload.game.revision).to.equal(1); pm.expect(payload.game.attempts).to.equal(0); pm.expect(payload.game.cards[0].symbol).to.be.a('string'); });",
+              "}"
             ]
           }
         }
@@ -305,9 +321,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test('Версия и первая карточка восстановлены', () => { pm.expect(data.game.revision).to.equal(1); pm.expect(data.game.cards[0].symbol).to.be.a('string'); });"
+              "{",
+              "  pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Версия и первая карточка восстановлены', () => { pm.expect(payload.game.revision).to.equal(1); pm.expect(payload.game.cards[0].symbol).to.be.a('string'); });",
+              "}"
             ]
           }
         }
@@ -344,9 +362,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
-              "const data = pm.response.json();",
-              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+              "{",
+              "  pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Формат ошибки', () => { pm.expect(payload.error.code).to.be.a('string'); pm.expect(payload.error.message).to.be.a('string'); });",
+              "}"
             ]
           }
         }
@@ -383,9 +403,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
-              "const data = pm.response.json();",
-              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+              "{",
+              "  pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Формат ошибки', () => { pm.expect(payload.error.code).to.be.a('string'); pm.expect(payload.error.message).to.be.a('string'); });",
+              "}"
             ]
           }
         }
@@ -409,9 +431,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test('Массив лидеров с типизированными полями', () => { pm.expect(data.players).to.be.an('array'); data.players.forEach(p => { pm.expect(p.login).to.be.a('string'); pm.expect(p.score).to.be.a('number'); }); });"
+              "{",
+              "  pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Массив лидеров с типизированными полями', () => { pm.expect(payload.players).to.be.an('array'); payload.players.forEach(p => { pm.expect(p.login).to.be.a('string'); pm.expect(p.score).to.be.a('number'); }); });",
+              "}"
             ]
           }
         }
@@ -430,10 +454,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-              "const data = pm.response.json();",
-              "pm.test('Формат сессии', () => { pm.expect(data.user.id).to.be.a('string'); pm.expect(data.user.login).to.be.a('string'); pm.expect(data.accessToken).to.be.a('string'); });",
-              "pm.collectionVariables.set('accessToken', data.accessToken);"
+              "{",
+              "  pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Формат сессии', () => { pm.expect(payload.user.id).to.be.a('string'); pm.expect(payload.user.login).to.be.a('string'); pm.expect(payload.accessToken).to.be.a('string'); });",
+              "  pm.collectionVariables.set('accessToken', payload.accessToken);",
+              "}"
             ]
           }
         }
@@ -452,7 +478,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 204', () => pm.response.to.have.status(204));"
+              "{",
+              "  pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+              "}"
             ]
           }
         }
@@ -476,9 +504,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
-              "const data = pm.response.json();",
-              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+              "{",
+              "  pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Формат ошибки', () => { pm.expect(payload.error.code).to.be.a('string'); pm.expect(payload.error.message).to.be.a('string'); });",
+              "}"
             ]
           }
         }
@@ -497,9 +527,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
-              "const data = pm.response.json();",
-              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+              "{",
+              "  pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Формат ошибки', () => { pm.expect(payload.error.code).to.be.a('string'); pm.expect(payload.error.message).to.be.a('string'); });",
+              "}"
             ]
           }
         }
@@ -518,10 +550,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 405', () => pm.response.to.have.status(405));",
-              "const data = pm.response.json();",
-              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });",
-              "pm.test('Допустимые методы указаны в Allow', () => pm.expect(pm.response.headers.get('Allow')).to.include('GET'));"
+              "{",
+              "  pm.test('HTTP 405', () => pm.response.to.have.status(405));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Формат ошибки', () => { pm.expect(payload.error.code).to.be.a('string'); pm.expect(payload.error.message).to.be.a('string'); });",
+              "  pm.test('Допустимые методы указаны в Allow', () => pm.expect(pm.response.headers.get('Allow')).to.include('GET'));",
+              "}"
             ]
           }
         }
@@ -558,9 +592,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
-              "const data = pm.response.json();",
-              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+              "{",
+              "  pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Формат ошибки', () => { pm.expect(payload.error.code).to.be.a('string'); pm.expect(payload.error.message).to.be.a('string'); });",
+              "}"
             ]
           }
         }
@@ -579,9 +615,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
-              "const data = pm.response.json();",
-              "pm.test('Формат ошибки', () => { pm.expect(data.error.code).to.be.a('string'); pm.expect(data.error.message).to.be.a('string'); });"
+              "{",
+              "  pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "  const payload = pm.response.json();",
+              "  pm.test('Формат ошибки', () => { pm.expect(payload.error.code).to.be.a('string'); pm.expect(payload.error.message).to.be.a('string'); });",
+              "}"
             ]
           }
         }
