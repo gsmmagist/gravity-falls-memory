@@ -1,0 +1,308 @@
+{
+  "timestamp": "2026-12-24T06:51:31.311Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "stats": {
+    "requests": {
+      "total": 19,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 39,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "operations": [
+    {
+      "name": "01 Проверка готовности",
+      "status": 200,
+      "milliseconds": 21,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "pass": true
+        },
+        {
+          "name": "База доступна",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "02 Регистрация",
+      "status": 201,
+      "milliseconds": 36,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "pass": true
+        },
+        {
+          "name": "Формат сессии",
+          "pass": true
+        },
+        {
+          "name": "Cookie обновления",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "03 Дубликат логина",
+      "status": 409,
+      "milliseconds": 48,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "pass": true
+        },
+        {
+          "name": "Формат ошибки",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "04 Неверный пароль",
+      "status": 401,
+      "milliseconds": 22,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "pass": true
+        },
+        {
+          "name": "Формат ошибки",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "05 Вход",
+      "status": 200,
+      "milliseconds": 23,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "pass": true
+        },
+        {
+          "name": "Формат сессии",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "06 Чтение пустого прогресса",
+      "status": 200,
+      "milliseconds": 6,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "pass": true
+        },
+        {
+          "name": "Партия ещё не создана",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "07 Начало партии",
+      "status": 201,
+      "milliseconds": 4,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "pass": true
+        },
+        {
+          "name": "Игровое поле на 12 позиций",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "08 Первая карточка",
+      "status": 200,
+      "milliseconds": 4,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "pass": true
+        },
+        {
+          "name": "Ход изменяет версию, но не попытки",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "09 Загрузка сохранённого состояния",
+      "status": 200,
+      "milliseconds": 3,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "pass": true
+        },
+        {
+          "name": "Версия и первая карточка восстановлены",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "10 Обязательное поле версии",
+      "status": 400,
+      "milliseconds": 3,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "pass": true
+        },
+        {
+          "name": "Формат ошибки",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "11 Недопустимый номер",
+      "status": 422,
+      "milliseconds": 3,
+      "assertions": [
+        {
+          "name": "HTTP 422",
+          "pass": true
+        },
+        {
+          "name": "Формат ошибки",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "12 Таблица лидеров",
+      "status": 200,
+      "milliseconds": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "pass": true
+        },
+        {
+          "name": "Массив лидеров с типизированными полями",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "13 Обновление access-токена",
+      "status": 200,
+      "milliseconds": 3,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "pass": true
+        },
+        {
+          "name": "Формат сессии",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "14 Завершение сессии",
+      "status": 204,
+      "milliseconds": 2,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "15 Доступ после выхода",
+      "status": 401,
+      "milliseconds": 2,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "pass": true
+        },
+        {
+          "name": "Формат ошибки",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "16 Нет активной сессии для обновления",
+      "status": 401,
+      "milliseconds": 1,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "pass": true
+        },
+        {
+          "name": "Формат ошибки",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "17 Неверный HTTP-метод",
+      "status": 405,
+      "milliseconds": 1,
+      "assertions": [
+        {
+          "name": "HTTP 405",
+          "pass": true
+        },
+        {
+          "name": "Формат ошибки",
+          "pass": true
+        },
+        {
+          "name": "Допустимые методы указаны в Allow",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "18 Источник, отличный от адреса приложения",
+      "status": 403,
+      "milliseconds": 0,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "pass": true
+        },
+        {
+          "name": "Формат ошибки",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "19 Отсутствующий маршрут",
+      "status": 404,
+      "milliseconds": 1,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "pass": true
+        },
+        {
+          "name": "Формат ошибки",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "failures": []
+}
