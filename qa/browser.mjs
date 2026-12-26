@@ -51,14 +51,14 @@ async function check(id, work) {
 }
 
 for (const type of types) {
-  let browser;
-  try {
-    browser = await chromium.launch(options(type));
-    for (const viewport of sizes) {
+  for (const viewport of sizes) {
+    let browser;
+    const suffix = type.channel + '-' + viewport.width;
+    try {
+      browser = await chromium.launch(options(type));
       const context = await browser.newContext({ viewport });
       const page = await context.newPage();
       page.setDefaultTimeout(7500);
-      const suffix = type.channel + '-' + viewport.width;
       try {
         await check('UI-' + suffix, async () => {
           await page.goto(baseUrl);
@@ -91,11 +91,11 @@ for (const type of types) {
       } finally {
         await context.close();
       }
+    } catch (error) {
+      results.push({ id: 'UI-' + suffix, status: 'Blocked', detail: error.message });
+    } finally {
+      await browser?.close();
     }
-  } catch (error) {
-    results.push({ id: type.label, status: 'Blocked', detail: error.message });
-  } finally {
-    await browser?.close();
   }
 }
 
