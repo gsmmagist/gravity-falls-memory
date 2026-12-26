@@ -46,17 +46,19 @@ jobs:
           docker compose config --quiet
           docker compose build
       - name: Запуск контейнеров и проверка API
+        id: application
         run: |
           docker compose up -d --wait
           npm run qa:postman
       - name: Подготовка Chrome и Edge
+        id: browsers
         run: |
           command -v google-chrome || npx playwright install chrome
           command -v microsoft-edge || npx playwright install msedge
       - name: Проверка экранов и адаптивности
         run: npm run qa:browser
       - name: Lighthouse и время ответа API
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.application.outcome == 'success' && steps.browsers.outcome == 'success' }}
         run: |
           export CHROME_PATH="$(command -v google-chrome)"
           npm run qa:lighthouse

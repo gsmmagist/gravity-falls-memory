@@ -44,6 +44,6 @@ $env:TEST_DATABASE_URL = 'postgresql://memory:password@127.0.0.1:5432/memory_tes
 npm test
 ```
 
-После запуска приложения команда `npm run qa:postman` проверяет API через Newman и создаёт `artifacts/newman.json`. Коллекцию `qa/postman-collection.json` можно импортировать в Postman. Переменная `QA_URL` позволяет указать адрес учебного экземпляра. Для Chrome и Edge используется `npm run qa:browser`, для которой при необходимости можно указать `QA_CHROME` и `QA_EDGE` с путями к браузерам. Измерение времени API выполняет `npm run qa:performance`. Проверки создают отдельные учебные аккаунты с уникальными логинами.
+После запуска приложения команда `npm run qa:postman` проверяет API через Newman и создаёт `artifacts/newman.json`. Коллекцию `qa/postman-collection.json` можно импортировать в Postman. Переменная `QA_URL` позволяет указать адрес учебного экземпляра. Для Chrome и Edge используется `npm run qa:browser`, для которой при необходимости можно указать `QA_CHROME` и `QA_EDGE` с путями к браузерам. Аудит запускается командой `npm run qa:lighthouse`, измерение времени API – `npm run qa:performance`. Проверки создают отдельные учебные аккаунты с уникальными логинами.
 
 Проект запускается локально. Публикация исходного кода на GitHub включает прогоны Actions на `main` и при pull request в эту ветку.

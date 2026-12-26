@@ -12,5 +12,6 @@ const commonRules = {
 export default [
   { ignores: ['artifacts/**'] },
   { files: ['**/*.{js,mjs}'], languageOptions: { globals: globals.node }, rules: commonRules },
-  { files: ['public/**/*.js'], languageOptions: { globals: globals.browser } }
+  { files: ['public/**/*.js'], languageOptions: { globals: globals.browser } },
+  { files: ['qa/browser.mjs'], languageOptions: { globals: { document: 'readonly' } } }
 ];
